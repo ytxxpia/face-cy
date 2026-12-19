@@ -1,0 +1,91 @@
+/* 系统外观：桌面、图标、任务栏、开始菜单、窗口框架。朴素扁平，无渐变无动画。 */
+
+:root{
+  --bg:#e9edf1;
+  --panel:#ffffff;
+  --panel-2:#f4f5f7;
+  --line:#c9ced5;
+  --line-2:#dfe3e8;
+  --ink:#1f2328;
+  --ink-2:#5b6470;
+  --ink-3:#8b939e;
+  --accent:#33689c;
+  --accent-2:#274f77;
+  --sel:#d3e2f2;
+  --bar:#f0f1f3;
+  --danger:#b3352f;
+  --mono:"Consolas","SF Mono",Menlo,"Courier New",monospace;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:14px; line-height:1.5; color:var(--ink);
+  background:var(--bg);
+}
+a{color:inherit; text-decoration:none}
+button{font-family:inherit; font-size:inherit}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* ---------- 桌面 ---------- */
+.desktop{position:fixed; inset:0 0 40px 0; overflow:auto; padding:16px}
+.icons{display:grid; grid-template-columns:repeat(auto-fill,104px); grid-auto-rows:98px; gap:4px; align-content:start; justify-content:start}
+.icon{display:flex; flex-direction:column; align-items:center; gap:7px; padding:9px 4px; border:1px solid transparent; text-align:center}
+.icon:hover{background:rgba(255,255,255,.6); border-color:var(--line-2)}
+.icon:active,.icon:focus-visible{background:var(--sel); border-color:#9fbde0; outline:none}
+.icon .glyph{width:46px; height:46px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; color:var(--accent); flex:0 0 46px}
+.icon .glyph svg{width:26px; height:26px}
+.icon .label{font-size:13px; line-height:1.25; word-break:break-word}
+
+/* ---------- 任务栏 ---------- */
+.taskbar{position:fixed; left:0; right:0; bottom:0; height:40px; background:var(--bar); border-top:1px solid var(--line); display:flex; align-items:stretch; gap:2px; padding:0 6px; z-index:50}
+.tb-btn{display:flex; align-items:center; gap:8px; padding:0 14px; border:1px solid transparent; background:transparent; color:var(--ink); cursor:pointer}
+.tb-btn:hover{background:#e4e8ec; border-color:var(--line-2)}
+.tb-btn:active,.tb-btn.open{background:#dde2e7; border-color:var(--line)}
+.tb-btn svg{width:18px; height:18px; color:var(--accent)}
+.tb-sep{width:1px; background:var(--line); margin:7px 4px}
+.tb-tray{margin-left:auto; display:flex; align-items:center; gap:14px; padding:0 8px; color:var(--ink-2)}
+.tb-tray .flag{display:flex; align-items:center; gap:6px}
+.tb-tray .flag i{width:8px; height:8px; background:var(--ink-3); display:block}
+.tb-tray .flag i.on{background:#2f8f4e}
+.tb-clock{text-align:center; font-size:12px; line-height:1.25; min-width:74px; color:var(--ink)}
+
+/* ---------- 开始菜单 ---------- */
+.startmenu{position:fixed; left:6px; bottom:46px; width:308px; background:#fff; border:1px solid var(--line); box-shadow:0 6px 20px rgba(20,30,45,.18); z-index:60; display:none}
+.startmenu.open{display:block}
+.startmenu .sm-head{background:var(--accent); color:#fff; padding:11px 14px}
+.startmenu .sm-head b{display:block; font-size:14px}
+.startmenu .sm-head span{font-size:12px; opacity:.85}
+.startmenu .sm-sec{padding:6px}
+.startmenu .sm-sec + .sm-sec{border-top:1px solid var(--line-2)}
+.startmenu a{display:flex; align-items:center; gap:11px; padding:9px 12px; border:1px solid transparent}
+.startmenu a:hover{background:var(--sel); border-color:#9fbde0}
+.startmenu a svg{width:20px; height:20px; color:var(--accent)}
+.startmenu a .sm-t{font-size:13.5px}
+.startmenu a .sm-t small{display:block; color:var(--ink-2); font-size:12px}
+
+/* ---------- 窗口（应用页） ---------- */
+.win{max-width:1060px; margin:24px auto; background:var(--panel); border:1px solid var(--line); box-shadow:0 1px 0 rgba(20,30,45,.05)}
+.titlebar{display:flex; align-items:center; gap:9px; height:34px; padding:0 6px 0 12px; background:var(--bar); border-bottom:1px solid var(--line)}
+.titlebar .tb-ico{width:18px; height:18px; color:var(--accent); display:grid; place-items:center; flex:0 0 18px}
+.titlebar .tb-ico svg{width:16px; height:16px}
+.titlebar .tb-title{font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.titlebar .tb-title em{font-style:normal; color:var(--ink-2); font-weight:400}
+.titlebar .grow{flex:1}
+.winbtn{width:34px; height:24px; border:1px solid transparent; background:transparent; color:var(--ink-2); cursor:pointer; display:grid; place-items:center; font-size:13px; line-height:1}
+.winbtn:hover{background:#e2e6ea; border-color:var(--line-2)}
+.winbtn.close:hover{background:var(--danger); color:#fff; border-color:#932a25}
+.win-body{padding:18px 22px 24px}
+.menubar{display:flex; gap:2px; padding:4px 8px; background:var(--panel-2); border-bottom:1px solid var(--line-2)}
+.menubar a{padding:4px 12px; font-size:13px; border:1px solid transparent}
+.menubar a:hover{background:var(--sel); border-color:#9fbde0}
+.menubar a.active{background:#fff; border-color:var(--line); border-bottom-color:#fff; font-weight:600}
+.statusbar{display:flex; gap:18px; flex-wrap:wrap; padding:6px 12px; background:var(--panel-2); border-top:1px solid var(--line-2); color:var(--ink-2); font-size:12px}
+
+/* 窗口标题栏按钮在小屏收窄 */
+@media (max-width:720px){
+  .win{margin:0; border-left:0; border-right:0}
+  .win-body{padding:14px}
+}
