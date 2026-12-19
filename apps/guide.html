@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>使用指南与常见问题 · 人脸识别工作台</title>
+<link rel="stylesheet" href="../css/system.css" />
+<link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+
+<div class="win">
+  <div class="titlebar">
+    <span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 17.5A1.5 1.5 0 0 1 6.5 16H19"/></svg></span>
+    <span class="tb-title">使用指南与常见问题 <em>— 人脸识别工作台</em></span>
+    <span class="grow"></span>
+    <button class="winbtn" id="winMin" title="最小化（桌面端不适用）">&#8212;</button>
+    <button class="winbtn" id="winMax" title="最大化（桌面端不适用）">&#9633;</button>
+    <a class="winbtn close" href="../index.html" title="关闭并返回桌面">&#10005;</a>
+  </div>
+
+  <div class="menubar">
+    <a href="../index.html">桌面</a>
+    <a href="detect.html">人脸检测</a>
+    <a href="library.html">人脸库</a>
+    <a href="models.html">模型与推理路径</a>
+    <a class="active" href="guide.html">使用指南</a>
+  </div>
+
+  <div class="win-body">
+    <div class="notice" id="notice"></div>
+    <p class="lead">这套工作台以桌面应用的方式组织：桌面上的每个图标对应一个独立页面，点开后是各自的窗口，可以按下面的顺序上手。</p>
+
+    <section class="sect">
+      <div class="sect-head"><h2>上手顺序</h2></div>
+      <div class="steps">
+        <div class="gstep"><span class="idx"></span><div><b>从桌面打开一个人脸检测工作台</b><p>在桌面双击「人脸检测工作台」图标，或在开始菜单中打开。页面底部状态栏显示「推理引擎就绪」即可开始使用。</p></div></div>
+        <div class="gstep"><span class="idx"></span><div><b>给一个画面源</b><p>摄像头适合实时跟踪；上传照片或载入演示照片适合单张精细分析，两者共用同一套结果面板，也支持把图片直接拖到画面上。</p></div></div>
+        <div class="gstep"><span class="idx"></span><div><b>注册人脸库</b><p>在结果卡里填写姓名并「加入人脸库」，之后同一人再出现就会被标记姓名与特征距离。成员可在人脸库页查看与移除。</p></div></div>
+      </div>
+    </section>
+
+    <section class="sect">
+      <div class="sect-head"><h2>常见问题</h2></div>
+      <details open>
+        <summary>摄像头打不开怎么办？<span class="arw">›</span></summary>
+        <p>浏览器只允许在安全环境下调用摄像头：用本地文件直接打开页面，或把整个目录放到 https 站点上访问。若设备本身没有摄像头，请改用上传照片与演示照片。</p>
+      </details>
+      <details>
+        <summary>为什么单帧耗时偏高？<span class="arw">›</span></summary>
+        <p>推理在后端完成：可用 GPU 时走 WebGL，显卡受限时自动回落到 CPU，速度会明显下降。把网络输入尺寸调到 224 或 320，并关闭属性推断，可以显著提升帧率。</p>
+      </details>
+      <details>
+        <summary>识别结果为什么会认错人？<span class="arw">›</span></summary>
+        <p>特征向量的比对依赖光照、角度与遮挡。阈值调低会更严格但可能漏认，调高更容易认错；同一个人在不同角度多注册几张，稳定性会更好。</p>
+      </details>
+      <details>
+        <summary>画面和照片会被传到服务器吗？<span class="arw">›</span></summary>
+        <p>不会。页面的全部计算都在浏览器内存里进行，模型与代码来自文件本身，处理完关掉页面即无留存。</p>
+      </details>
+      <details>
+        <summary>人脸库会丢吗？<span class="arw">›</span></summary>
+        <p>人脸库写入浏览器的本地存储，四个页面共用同一份数据。更换设备、更换浏览器或清除浏览器数据后会丢失，需要重新录入。</p>
+      </details>
+    </section>
+
+    <section class="sect">
+      <div class="sect-head"><h2>页面结构</h2></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>页面</th><th>文件</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>桌面</td><td class="mono">index.html</td><td>图标、任务栏、开始菜单与时钟</td></tr>
+            <tr><td>人脸检测工作台</td><td class="mono">apps/detect.html</td><td>画面源、检测参数、结果与人脸库识别</td></tr>
+            <tr><td>人脸库</td><td class="mono">apps/library.html</td><td>查看与移除已注册成员</td></tr>
+            <tr><td>模型与推理路径</td><td class="mono">apps/models.html</td><td>内置模型清单与推理阶段说明</td></tr>
+            <tr><td>使用指南</td><td class="mono">apps/guide.html</td><td>上手顺序与常见问题</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <span>离线自托管 · 无外部请求</span>
+    <span>TensorFlow.js 推理运行时已内置</span>
+  </div>
+</div>
+
+<script src="../js/win.js"></script>
+</body>
+</html>

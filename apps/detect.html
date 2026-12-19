@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>人脸检测工作台 · 人脸识别工作台</title>
+<link rel="stylesheet" href="../css/system.css" />
+<link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+
+<div class="win">
+  <div class="titlebar">
+    <span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10h.01M15 10h.01M9.5 14.5c1.5 1.2 3.5 1.2 5 0"/></svg></span>
+    <span class="tb-title">人脸检测工作台 <em>— 人脸识别工作台</em></span>
+    <span class="grow"></span>
+    <button class="winbtn" id="winMin" title="最小化（桌面端不适用）">&#8212;</button>
+    <button class="winbtn" id="winMax" title="最大化（桌面端不适用）">&#9633;</button>
+    <a class="winbtn close" href="../index.html" title="关闭并返回桌面">&#10005;</a>
+  </div>
+
+  <div class="menubar">
+    <a href="../index.html">桌面</a>
+    <a class="active" href="detect.html">人脸检测</a>
+    <a href="library.html">人脸库</a>
+    <a href="models.html">模型与推理路径</a>
+    <a href="guide.html">使用指南</a>
+  </div>
+
+  <div class="win-body">
+    <p class="lead">人脸检测、五官关键点、128 维特征比对与人脸库识别都在本页完成。推理引擎、五个模型权重与演示照片均已内置在文件中，断网也能运行，不上传任何画面。</p>
+
+    <section class="stage-wrap">
+      <div>
+        <div class="stagebox" id="stageBox">
+          <canvas id="stage" width="960" height="540"></canvas>
+          <div class="stage-empty" id="stageEmpty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10h.01M15 10h.01M9.5 14.5c1.5 1.2 3.5 1.2 5 0"/></svg>
+            <p>等待画面源：开启摄像头、上传一张照片，或直接载入内置演示照片</p>
+            <p class="hint">画面仅在本地推理，不会上传</p>
+          </div>
+        </div>
+        <div class="srcbar" id="srcInfo">当前画面源：<b>未加载</b> · 画布尺寸 <b class="mono">960 × 540</b></div>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" id="btnCam" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M15 10.5 20 7v10l-5-3.5"/><rect x="3" y="6" width="12" height="12" rx="2.5"/></svg>
+            开启摄像头
+          </button>
+          <button class="btn" id="btnUpload" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 16V5M8 9l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            上传照片
+          </button>
+          <button class="btn" id="btnDemo" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M4 15.5l4.5-4 3.5 3 3-2.5 5 4.5"/><circle cx="15.5" cy="8.5" r="1.6"/></svg>
+            载入演示照片
+          </button>
+          <button class="btn btn-danger" id="btnReset" disabled>清空画面</button>
+        </div>
+        <div class="notice" id="notice"></div>
+      </div>
+
+      <aside class="panel panel-pad">
+        <div class="grp">
+          <h3>检测参数</h3>
+          <div class="row"><label for="rngSize">网络输入尺寸</label><span class="val" id="vSize">416</span></div>
+          <input type="range" id="rngSize" min="128" max="608" step="32" value="416" />
+          <div class="presets" id="sizePresets">
+            <button class="pill" data-size="224" aria-pressed="false">224 轻快</button>
+            <button class="pill" data-size="416" aria-pressed="true">416 均衡</button>
+            <button class="pill" data-size="608" aria-pressed="false">608 精细</button>
+          </div>
+          <p class="tip" style="margin-top:8px">输入越大，小脸与侧脸越容易被检出，单帧耗时也越高。</p>
+        </div>
+        <div class="grp">
+          <div class="row"><label for="rngScore">检测置信度阈值</label><span class="val" id="vScore">0.45</span></div>
+          <input type="range" id="rngScore" min="0.15" max="0.85" step="0.05" value="0.45" />
+        </div>
+        <div class="grp">
+          <div class="row"><label for="rngThr">人脸库比对阈值</label><span class="val" id="vThr">0.55</span></div>
+          <input type="range" id="rngThr" min="0.35" max="0.75" step="0.01" value="0.55" />
+          <p class="tip" style="margin-top:8px">特征距离小于该值判定为同一人，越小越严格。</p>
+        </div>
+        <div class="grp">
+          <h3>分析模块</h3>
+          <label class="check"><input type="checkbox" id="swLand" checked /><span class="txt"><b>68 点关键点</b><span>在画面上标注五官轮廓</span></span></label>
+          <label class="check"><input type="checkbox" id="swProf" checked /><span class="txt"><b>属性推断</b><span>年龄、性别与表情概率</span></span></label>
+          <label class="check"><input type="checkbox" id="swIdent" checked /><span class="txt"><b>人脸库识别</b><span>与已注册成员比对身份</span></span></label>
+        </div>
+        <div class="grp">
+          <h3>加入人脸库</h3>
+          <p class="tip" id="regHint">检测到人脸后，在下方结果卡里填写姓名即可注册。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sect">
+      <div class="sect-head"><h2>实时指标与识别结果</h2><span class="tip" id="resTip">尚未检测</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">单帧推理耗时</div><div class="v" id="kMs">—<span class="u">ms</span></div></div>
+        <div class="kpi"><div class="k">实时帧率</div><div class="v" id="kFps">—<span class="u">fps</span></div></div>
+        <div class="kpi"><div class="k">画面人脸数</div><div class="v" id="kFaces">0</div></div>
+        <div class="kpi"><div class="k">人脸库成员</div><div class="v" id="kPeople">0</div></div>
+      </div>
+      <div class="faces" id="faces"></div>
+      <div class="empty" id="facesEmpty">还没有结果：开启摄像头或载入照片后，这里会列出每一张被检出的人脸、身份匹配与属性推断。</div>
+    </section>
+
+    <section class="sect">
+      <div class="sect-head"><h2>人脸库</h2><a class="btn" href="library.html">打开人脸库管理</a></div>
+      <div class="roster" id="roster"></div>
+      <div class="empty" id="rosterEmpty">人脸库为空。在结果卡里按同一姓名重复注册可累积多张特征，提升识别稳定性。</div>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <span>引擎：<b id="engStatus">正在初始化推理引擎</b></span>
+    <span>后端：<b class="mono" id="engBackend">—</b></span>
+    <span>画面不上传</span>
+  </div>
+</div>
+
+<video id="video" playsinline muted></video>
+<input id="file" type="file" accept="image/*" />
+
+<script src="../js/offline-assets.js"></script>
+<script src="../vendor/face-api.js"></script>
+<script src="../vendor/face-assets.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/win.js"></script>
+<script src="../js/detect.js"></script>
+</body>
+</html>

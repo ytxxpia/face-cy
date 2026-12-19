@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模型与推理路径 · 人脸识别工作台</title>
+<link rel="stylesheet" href="../css/system.css" />
+<link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+
+<div class="win">
+  <div class="titlebar">
+    <span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M12 3v9M12 12l8-4.5M12 12l-8-4.5"/></svg></span>
+    <span class="tb-title">模型与推理路径 <em>— 人脸识别工作台</em></span>
+    <span class="grow"></span>
+    <button class="winbtn" id="winMin" title="最小化（桌面端不适用）">&#8212;</button>
+    <button class="winbtn" id="winMax" title="最大化（桌面端不适用）">&#9633;</button>
+    <a class="winbtn close" href="../index.html" title="关闭并返回桌面">&#10005;</a>
+  </div>
+
+  <div class="menubar">
+    <a href="../index.html">桌面</a>
+    <a href="detect.html">人脸检测</a>
+    <a href="library.html">人脸库</a>
+    <a class="active" href="models.html">模型与推理路径</a>
+    <a href="guide.html">使用指南</a>
+  </div>
+
+  <div class="win-body">
+    <div class="notice" id="notice"></div>
+    <p class="lead">五个模型权重与 TensorFlow.js 推理运行时都已内嵌在文件中，打开页面即从本地解码，不发起任何外部请求。下表列出模型用途与权重体积，下方是一帧画面在本机内存中的完整推理路径。</p>
+
+    <section class="sect">
+      <div class="sect-head"><h2>内置模型清单与占用</h2><span class="tip">按需并行加载</span></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>模型</th><th>用途</th><th style="width:110px">权重体积</th><th class="barcell">相对占比</th></tr></thead>
+          <tbody>
+            <tr><td>TinyFaceDetector</td><td>人脸框检测</td><td class="mono">189 KB</td><td class="barcell"><div class="bar"><i style="width:3%"></i></div></td></tr>
+            <tr><td>FaceLandmark68</td><td>68 点五官定位</td><td class="mono">349 KB</td><td class="barcell"><div class="bar"><i style="width:6%"></i></div></td></tr>
+            <tr><td>FaceExpression</td><td>7 类表情概率</td><td class="mono">322 KB</td><td class="barcell"><div class="bar"><i style="width:5%"></i></div></td></tr>
+            <tr><td>AgeGender</td><td>年龄与性别推断</td><td class="mono">420 KB</td><td class="barcell"><div class="bar"><i style="width:7%"></i></div></td></tr>
+            <tr><td>FaceRecognition</td><td>128 维特征向量</td><td class="mono">6.15 MB</td><td class="barcell"><div class="bar"><i style="width:100%"></i></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sect">
+      <div class="sect-head"><h2>一帧画面的推理路径</h2><span class="tip">四个阶段全部在本页内存中完成</span></div>
+      <div class="pipe">
+        <div class="step"><div class="n">STEP 01</div><h4>人脸检测</h4><p>TinyFaceDetector 在缩放后的输入张量上滑窗预测，再经非极大值抑制筛出人脸框与置信度。</p></div>
+        <div class="step"><div class="n">STEP 02</div><h4>五官定位</h4><p>68 点关键点网络回归出眼睛、鼻梁、嘴角与轮廓，用于对齐人脸与贴合姿态。</p></div>
+        <div class="step"><div class="n">STEP 03</div><h4>特征提取</h4><p>识别网络把对齐后的人脸压缩成 128 维向量，同一人的向量彼此靠近、不同人离散。</p></div>
+        <div class="step"><div class="n">STEP 04</div><h4>身份比对</h4><p>当前人脸向量与人脸库逐条计算欧氏距离，取最近且在阈值内的记录作为识别身份。</p></div>
+      </div>
+    </section>
+
+    <section class="sect">
+      <div class="sect-head"><h2>运行后端</h2></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>场景</th><th>使用后端</th><th>表现</th></tr></thead>
+          <tbody>
+            <tr><td>浏览器支持 WebGL</td><td class="mono">webgl</td><td>GPU 加速，帧率较高，适合摄像头实时检测</td></tr>
+            <tr><td>显卡受限或 WebGL 不可用</td><td class="mono">cpu</td><td>自动回落，单帧耗时上升，建议把输入尺寸降到 224 或 320</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip" style="margin-top:10px">页面启动时会先尝试 WebGL，失败后自动回落到 CPU；实际选用的后端显示在检测工作台窗口底部的状态栏。</p>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <span>模型数量：<b>5</b></span>
+    <span>全部离线内置</span>
+    <span>画面不上传</span>
+  </div>
+</div>
+
+<script src="../js/win.js"></script>
+</body>
+</html>

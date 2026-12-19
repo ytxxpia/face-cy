@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>人脸库 · 人脸识别工作台</title>
+<link rel="stylesheet" href="../css/system.css" />
+<link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+
+<div class="win">
+  <div class="titlebar">
+    <span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 6.5a3 3 0 0 1 0 5.8M17.5 20c0-2-.6-3.8-1.6-5.2"/></svg></span>
+    <span class="tb-title">人脸库 <em>— 人脸识别工作台</em></span>
+    <span class="grow"></span>
+    <button class="winbtn" id="winMin" title="最小化（桌面端不适用）">&#8212;</button>
+    <button class="winbtn" id="winMax" title="最大化（桌面端不适用）">&#9633;</button>
+    <a class="winbtn close" href="../index.html" title="关闭并返回桌面">&#10005;</a>
+  </div>
+
+  <div class="menubar">
+    <a href="../index.html">桌面</a>
+    <a href="detect.html">人脸检测</a>
+    <a class="active" href="library.html">人脸库</a>
+    <a href="models.html">模型与推理路径</a>
+    <a href="guide.html">使用指南</a>
+  </div>
+
+  <div class="win-body">
+    <p class="lead">人脸库保存已注册成员与其 128 维特征向量，存放在浏览器本地存储中，桌面上的四个页面共用同一份数据，关闭页面后依然保留，不会上传到任何服务器。</p>
+
+    <section class="sect">
+      <div class="sect-head">
+        <h2>成员列表</h2>
+        <span class="tip" id="libSummary">共 0 位成员</span>
+      </div>
+      <div class="tablewrap" id="libTableWrap" style="display:none">
+        <table>
+          <thead><tr><th style="width:64px">序号</th><th>姓名</th><th style="width:120px">特征张数</th><th style="width:120px">操作</th></tr></thead>
+          <tbody id="libTable"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="libEmpty">人脸库为空。请到<a href="detect.html">人脸检测工作台</a>载入画面，在结果卡里填写姓名并「加入人脸库」。</div>
+      <div class="toolbar">
+        <a class="btn btn-primary" href="detect.html">去检测页录入</a>
+        <button class="btn btn-danger" id="libClear">清空人脸库</button>
+      </div>
+      <div class="notice" id="libNotice"></div>
+    </section>
+
+    <section class="sect">
+      <div class="sect-head"><h2>几点说明</h2></div>
+      <div class="steps">
+        <div class="gstep"><span class="idx"></span><div><b>同一个姓名可累积多张特征</b><p>同一人在不同角度、光照下各注册一次，比对时会取距离最近的一张，识别更稳。</p></div></div>
+        <div class="gstep"><span class="idx"></span><div><b>比对阈值在检测页调整</b><p>阈值越小判定越严格，可能漏认；越大越宽松，可能认错。默认 0.55。</p></div></div>
+        <div class="gstep"><span class="idx"></span><div><b>数据只在本机浏览器</b><p>人脸库写入浏览器本地存储，换设备或清除浏览器数据后会丢失，需要重新录入。</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <span>存储位置：<b>浏览器本地存储</b></span>
+    <span id="libStatus">未读取</span>
+  </div>
+</div>
+
+<script src="../js/store.js"></script>
+<script src="../js/win.js"></script>
+<script src="../js/library.js"></script>
+</body>
+</html>
